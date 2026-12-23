@@ -1,0 +1,701 @@
+ 
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYRO | Official Streetwear & Sneakers Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      /* Default: Dark Nike-inspired Theme */
+      --bg: #0c0d0e;
+      --surface: #141618;
+      --card: #181a1d;
+      --text: #ffffff;
+      --muted: #9a9da3;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #32d74b;
+      --bg-word: rgba(255, 255, 255, 0.06);
+      --hero-glow: radial-gradient(circle at 60% 50%, rgba(50, 215, 75, 0.14), transparent 55%);
+    }
+
+    body.theme-sage {
+      /* Sage Green Urbanra-inspired Theme */
+      --bg: #547460;
+      --surface: #45604f;
+      --card: #3b5344;
+      --text: #ffffff;
+      --muted: #d7e3db;
+      --border: rgba(255, 255, 255, 0.22);
+      --accent: #d4f5dd;
+      --bg-word: rgba(255, 255, 255, 0.9);
+      --hero-glow: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.12), transparent 60%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      padding: 16px 6%;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(12, 13, 14, 0.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    body.theme-sage header { background: rgba(69, 96, 79, 0.75); }
+
+    .logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.85rem; letter-spacing: 3px; color: #fff; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .icon-btn {
+      background: transparent; border: 1px solid var(--border); color: #fff;
+      padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: 0.25s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+    .cart-count {
+      background: #fff; color: #000; font-size: 0.72rem; font-weight: 800;
+      padding: 1px 7px; border-radius: 999px;
+    }
+
+    /* Hero Section with Giant Background Typography */
+    .hero {
+      position: relative;
+      min-height: 76vh;
+      padding: 40px 6%;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 0.8fr;
+      align-items: center;
+      background-image: var(--hero-glow);
+      overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(8rem, 26vw, 24rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--bg-word);
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 0;
+      line-height: 0.9;
+    }
+
+    .hero-left, .hero-center, .hero-right { position: relative; z-index: 2; }
+    .hero-left h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      line-height: 0.98; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;
+    }
+    .hero-left p { color: var(--muted); font-size: 0.95rem; max-width: 320px; margin-bottom: 24px; }
+    .shop-btn {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .shop-btn:hover { background: #fff; color: #000; transform: translateY(-2px); }
+
+    .hero-center { display: flex; justify-content: center; align-items: center; }
+    .hero-center img {
+      width: 100%; max-width: 470px;
+      filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.55));
+      transform: rotate(-14deg);
+      transition: transform 0.5s ease;
+    }
+    .hero-center img:hover { transform: rotate(-8deg) scale(1.04); }
+
+    .hero-right { text-align: right; }
+    .hero-right .badge {
+      display: inline-block; background: #fff; color: #000;
+      font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero-right h3 { font-size: 1.5rem; font-weight: 700; }
+    .hero-right .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 6px; }
+    .hero-right .price { font-size: 1.25rem; font-weight: 800; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 25px; min-height: auto; padding: 60px 6%; }
+      .hero-left p { margin: 0 auto 20px; }
+      .hero-right { text-align: center; }
+      .hero-center img { max-width: 300px; }
+    }
+
+    /* Brands Strip */
+    .brands-section { padding: 35px 6% 10px; }
+    .section-label {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px;
+      color: var(--muted); margin-bottom: 14px; font-weight: 600;
+    }
+    .brands-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px;
+    }
+    .brand-pill {
+      padding: 15px 12px; border-radius: 14px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer; transition: 0.3s; color: #fff; font-weight: 700; font-size: 0.88rem;
+    }
+    .brand-pill img { height: 22px; filter: brightness(0) invert(1); }
+    .brand-pill:hover, .brand-pill.active { transform: translateY(-3px); border-color: #fff; }
+    .b-all { background: linear-gradient(135deg, #2b2f38, #14161a); }
+    .b-adidas { background: linear-gradient(135deg, #000000, #2c3e50); }
+    .b-nike { background: linear-gradient(135deg, #ff512f, #dd2476); }
+    .b-jordan { background: linear-gradient(135deg, #a71d31, #3f0d12); }
+    .b-lyle { background: linear-gradient(135deg, #0f5132, #8c6d1f); }
+    .b-ellesse { background: linear-gradient(135deg, #ff6a00, #ee0979); }
+
+    /* Products Grid */
+    .container { padding: 35px 6% 70px; }
+    .grid-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 10px; }
+    .grid-header h2 { font-size: 1.45rem; font-weight: 700; }
+
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 20px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: 0.3s;
+    }
+    .product-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.45); }
+    .product-img-box {
+      width: 100%; height: 210px; border-radius: 12px; overflow: hidden;
+      background: rgba(255,255,255,0.04); position: relative;
+    }
+    .product-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
+    .product-card:hover .product-img-box img { transform: scale(1.06); }
+    .p-brand {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(0,0,0,0.72); color: #fff; font-size: 0.68rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
+    }
+    .p-info-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .p-title { font-size: 1rem; font-weight: 700; }
+    .p-price { font-size: 1rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .opt-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; display: block; }
+    .opt-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .opt-chip {
+      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.74rem; cursor: pointer; transition: 0.2s;
+    }
+    .opt-chip.selected { background: #fff; color: #000; font-weight: 700; border-color: #fff; }
+
+    .card-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px; }
+    .qty-input {
+      width: 58px; background: rgba(255,255,255,0.08); color: #fff;
+      border: 1px solid var(--border); padding: 7px; border-radius: 10px; text-align: center; font-weight: 600;
+    }
+    .add-circle {
+      flex: 1; background: #fff; color: #000; border: none; border-radius: 999px;
+      padding: 9px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.25s;
+    }
+    .add-circle:hover { filter: brightness(0.9); transform: scale(1.02); }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px);
+      display: none; justify-content: center; align-items: center; z-index: 200; padding: 15px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #141618; border: 1px solid var(--border); border-radius: 20px;
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 26px; color: #fff;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .close-btn { background: none; border: none; color: #9a9da3; font-size: 1.5rem; cursor: pointer; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.8rem; color: #9a9da3; margin-bottom: 5px; }
+    .form-control {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16); background: #0c0d0e; color: #fff; font-size: 0.9rem;
+    }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.86rem;
+    }
+    .order-card {
+      background: #0c0d0e; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 0.84rem;
+    }
+    .reply-link {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+      color: #0c0d0e; background: #32d74b; text-decoration: none;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.78rem;
+    }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: #fff; color: #000;
+      font-weight: 700; padding: 13px 22px; border-radius: 999px; display: none; z-index: 300;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <a href="#" class="logo">VYRO</a>
+    <nav class="nav-links">
+      <a href="#products" class="active">New Featured</a>
+      <a href="#brands">Brands</a>
+      <a href="#products">Sneakers</a>
+      <a href="#products">Streetwear</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleTheme()" title="Switch Background Style">
+        <i class="fa-solid fa-palette"></i> <span id="themeLabel">Sage Mode</span>
+      </button>
+      <button class="icon-btn" onclick="openModal('adminModal')">
+        <i class="fa-solid fa-plus"></i> Admin
+      </button>
+      <button class="icon-btn" onclick="openModal('cartModal')">
+        <i class="fa-solid fa-bag-shopping"></i> <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero with Giant Background Text -->
+  <section class="hero">
+    <div class="hero-bg-text" id="heroBgText">VYRO</div>
+
+    <div class="hero-left">
+      <h1>CHASE<br>THE STYLE</h1>
+      <p>Inspired by the city. Designed for modern lives. Shop Adidas, Nike, Jordan, Lyle & Scott & Ellesse.</p>
+      <button class="shop-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        Shop Now <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <div class="hero-center">
+      <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800" alt="Featured Sneaker">
+    </div>
+
+    <div class="hero-right">
+      <span class="badge">NEW DROP 2026</span>
+      <h3>Air Jordan 1 & 4</h3>
+      <div class="sub">Limited Edition Collection</div>
+      <div class="price">790.00 MAD</div>
+    </div>
+  </section>
+
+  <!-- Brands Bar -->
+  <section class="brands-section" id="brands">
+    <div class="section-label">Available Brands</div>
+    <div class="brands-bar">
+      <div class="brand-pill b-all active" onclick="filterBrand('ALL', this)">
+        <i class="fa-solid fa-layer-group"></i> ALL
+      </div>
+      <div class="brand-pill b-adidas" onclick="filterBrand('Adidas', this)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Adidas"> Adidas
+      </div>
+      <div class="brand-pill b-nike" onclick="filterBrand('Nike', this)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike"> Nike
+      </div>
+      <div class="brand-pill b-jordan" onclick="filterBrand('Jordan', this)">
+        <img src="https://upload.wikimedia.org/wikipedia/en/3/37/Jumpman_logo.svg" alt="Jordan"> Jordan
+      </div>
+      <div class="brand-pill b-lyle" onclick="filterBrand('Lyle & Scott', this)">
+        <i class="fa-solid fa-eagle"></i> Lyle & Scott
+      </div>
+      <div class="brand-pill b-ellesse" onclick="filterBrand('Ellesse', this)">
+        <i class="fa-solid fa-circle-half-stroke"></i> Ellesse
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <main class="container" id="products">
+    <div class="grid-header">
+      <h2 id="currentBrandTitle">Featured Collection</h2>
+      <span style="color:var(--muted); font-size:0.88rem;" id="productCount"></span>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Cart & Checkout Modal -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Shopping Bag & Checkout</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+      </div>
+      <div id="cartItems"></div>
+      <h3 style="margin: 15px 0; text-align: right;">Total: <span id="cartTotal" style="color:var(--accent)">0</span> MAD</h3>
+
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="custName" class="form-control" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="custPhone" class="form-control" required placeholder="06XXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label>Email Address (client Gmail)</label>
+          <input type="email" id="custEmail" class="form-control" required placeholder="client@gmail.com">
+        </div>
+        <div class="form-group">
+          <label>City & Delivery Address</label>
+          <input type="text" id="custAddress" class="form-control" required placeholder="Casablanca, Morocco">
+        </div>
+        <button type="submit" id="submitOrderBtn" class="add-circle" style="width:100%; padding:13px;">
+          <i class="fa-solid fa-check"></i> Place Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Confirmed Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal" style="text-align:center;">
+      <div style="font-size:2.6rem; color:var(--accent); margin-bottom:10px;">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2 style="margin-bottom:8px;">commande confirmée</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:18px;" id="confirmDetails"></p>
+      <button class="add-circle" style="width:100%; padding:12px;" onclick="closeModal('confirmModal')">
+        OK
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>VYRO Admin Panel</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+      </div>
+
+      <h4 style="margin-bottom:10px; font-size:0.95rem;">1. Add Product (Upload Real Image)</h4>
+      <form id="addProductForm" onsubmit="addNewProduct(event)" style="margin-bottom:24px;">
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="pName" class="form-control" required placeholder="Nike Air Force 1 '07">
+        </div>
+        <div class="form-group">
+          <label>Brand</label>
+          <select id="pBrand" class="form-control">
+            <option>Adidas</option><option>Nike</option><option>Jordan</option>
+            <option>Lyle & Scott</option><option>Ellesse</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Price (MAD)</label>
+          <input type="number" id="pPrice" class="form-control" required placeholder="550">
+        </div>
+        <div class="form-group">
+          <label>Colors (comma-separated)</label>
+          <input type="text" id="pColors" class="form-control" value="Black, White, Green">
+        </div>
+        <div class="form-group">
+          <label>Sizes (comma-separated)</label>
+          <input type="text" id="pSizes" class="form-control" value="S, M, L, XL">
+        </div>
+        <div class="form-group">
+          <label>Upload Product Photo</label>
+          <input type="file" id="pImageFile" class="form-control" accept="image/*" required>
+        </div>
+        <button type="submit" class="add-circle" style="width:100%; padding:11px;">Add to Store</button>
+      </form>
+
+      <h4 style="margin-bottom:10px; font-size:0.95rem;">2. Stored Orders (Treat & Reply to Client)</h4>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Done!</div>
+
+  <script>
+    const ADMIN_EMAIL = "badr04300@gmail.com";
+
+    const defaultProducts = [
+      { id: 1, name: "Nike Tech Fleece Hoodie", brand: "Nike", price: 650, colors: ["Black", "Grey", "Green"], sizes: ["S", "M", "L", "XL"], image: "https://images.unsplash.com/photo-1556906781-9a412961c28c?w=600" },
+      { id: 2, name: "Adidas Samba OG", brand: "Adidas", price: 550, colors: ["White", "Black"], sizes: ["40", "41", "42", "43"], image: "https://images.unsplash.com/photo-1518002171953-a080ee817e1f?w=600" },
+      { id: 3, name: "Air Jordan 4 Retro", brand: "Jordan", price: 790, colors: ["Red", "Black", "White"], sizes: ["40", "41", "42", "44"], image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600" },
+      { id: 4, name: "Lyle & Scott Polo", brand: "Lyle & Scott", price: 320, colors: ["Green", "Black", "White"], sizes: ["S", "M", "L", "XL"], image: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600" },
+      { id: 5, name: "Ellesse Track Jacket", brand: "Ellesse", price: 420, colors: ["Orange", "Black", "White"], sizes: ["M", "L", "XL"], image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600" }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("vyro_products")) || defaultProducts;
+    let cart = JSON.parse(localStorage.getItem("vyro_cart")) || [];
+    let orders = JSON.parse(localStorage.getItem("vyro_orders")) || [];
+    let currentFilter = "ALL";
+    let selections = {};
+
+    function saveData() {
+      localStorage.setItem("vyro_products", JSON.stringify(products));
+      localStorage.setItem("vyro_cart", JSON.stringify(cart));
+      localStorage.setItem("vyro_orders", JSON.stringify(orders));
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("theme-sage");
+      document.getElementById("themeLabel").innerText =
+        document.body.classList.contains("theme-sage") ? "Dark Mode" : "Sage Mode";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 3200);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = currentFilter === "ALL" ? products : products.filter(p => p.brand === currentFilter);
+      document.getElementById("productCount").innerText = `${filtered.length} items`;
+
+      grid.innerHTML = filtered.map(p => {
+        if (!selections[p.id]) selections[p.id] = { color: p.colors[0], size: p.sizes[0] };
+        return `
+          <div class="product-card">
+            <div class="product-img-box">
+              <span class="p-brand">${p.brand}</span>
+              <img src="${p.image}" alt="${p.name}">
+            </div>
+            <div class="p-info-top">
+              <div class="p-title">${p.name}</div>
+              <div class="p-price">${p.price} MAD</div>
+            </div>
+            <div>
+              <span class="opt-label">Color</span>
+              <div class="opt-row">
+                ${p.colors.map(c => `<button class="opt-chip ${selections[p.id].color === c ? 'selected' : ''}" onclick="selectOpt(${p.id}, 'color', '${c}')">${c}</button>`).join("")}
+              </div>
+            </div>
+            <div>
+              <span class="opt-label">Size</span>
+              <div class="opt-row">
+                ${p.sizes.map(s => `<button class="opt-chip ${selections[p.id].size === s ? 'selected' : ''}" onclick="selectOpt(${p.id}, 'size', '${s}')">${s}</button>`).join("")}
+              </div>
+            </div>
+            <div class="card-footer">
+              <input type="number" id="qty-${p.id}" class="qty-input" value="1" min="1">
+              <button class="add-circle" onclick="addToCart(${p.id})">
+                <i class="fa-solid fa-plus"></i> Add
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectOpt(id, type, val) {
+      selections[id][type] = val;
+      renderProducts();
+    }
+
+    function filterBrand(brand, el) {
+      currentFilter = brand;
+      document.querySelectorAll(".brand-pill").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("heroBgText").innerText = brand === "ALL" ? "VYRO" : brand.toUpperCase().split(" ")[0];
+      document.getElementById("currentBrandTitle").innerText = brand === "ALL" ? "Featured Collection" : `${brand} Collection`;
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      const qty = parseInt(document.getElementById(`qty-${id}`).value) || 1;
+      const sel = selections[id];
+      cart.push({ ...p, color: sel.color, size: sel.size, qty });
+      saveData();
+      updateCartUI();
+      showToast(`${p.name} added to bag`);
+    }
+
+    function updateCartUI() {
+      document.getElementById("cartCount").innerText = cart.reduce((s, i) => s + i.qty, 0);
+      const container = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color:#9a9da3; text-align:center;">Your bag is empty.</p>`;
+        document.getElementById("cartTotal").innerText = "0";
+        return;
+      }
+      let total = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong> (${item.brand})<br>
+              <small style="color:#9a9da3">${item.color} | Size ${item.size} | x${item.qty}</small>
+            </div>
+            <div>
+              <strong>${item.price * item.qty} MAD</strong>
+              <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#ff453a;cursor:pointer;margin-left:8px;">&times;</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotal").innerText = total;
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      saveData();
+      updateCartUI();
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const file = document.getElementById("pImageFile").files[0];
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        products.unshift({
+          id: Date.now(),
+          name: document.getElementById("pName").value,
+          brand: document.getElementById("pBrand").value,
+          price: parseFloat(document.getElementById("pPrice").value),
+          colors: document.getElementById("pColors").value.split(",").map(s => s.trim()),
+          sizes: document.getElementById("pSizes").value.split(",").map(s => s.trim()),
+          image: evt.target.result
+        });
+        saveData();
+        renderProducts();
+        document.getElementById("addProductForm").reset();
+        showToast("Product added!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return showToast("Your bag is empty!");
+
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sending...`;
+
+      const order = {
+        id: "VYRO-" + Math.floor(100000 + Math.random() * 900000),
+        date: new Date().toLocaleString("en-US"),
+        name: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        email: document.getElementById("custEmail").value.trim(),
+        address: document.getElementById("custAddress").value.trim(),
+        items: cart.map(i => `${i.name} (${i.brand}) | ${i.color} | Size ${i.size} | x${i.qty} = ${i.price * i.qty} MAD`).join("\n"),
+        total: document.getElementById("cartTotal").innerText + " MAD"
+      };
+
+      orders.unshift(order);
+      saveData();
+
+      let emailSent = false;
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `NEW VYRO ORDER (${order.id}) - ${order.name}`,
+            _template: "table",
+            "Order ID": order.id,
+            "Customer Name": order.name,
+            "Phone": order.phone,
+            "Customer Email": order.email,
+            "Address": order.address,
+            "Items": order.items,
+            "Total": order.total
+          })
+        });
+        const data = await res.json();
+        emailSent = res.ok && (data.success === "true" || data.success === true);
+      } catch (err) {
+        console.warn("Email send error:", err);
+      }
+
+      cart = [];
+      saveData();
+      updateCartUI();
+      renderOrders();
+      document.getElementById("checkoutForm").reset();
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-check"></i> Place Order`;
+      closeModal("cartModal");
+
+      document.getElementById("confirmDetails").innerHTML = `
+        Order <strong>${order.id}</strong> (${order.total}) has been recorded.<br>
+        ${emailSent
+          ? `Sent to <strong>${ADMIN_EMAIL}</strong> so you can process and send it to the client.`
+          : `Saved locally. First time? Check <strong>${ADMIN_EMAIL}</strong> (and Spam) to activate FormSubmit.`
+        }
+      `;
+      openModal("confirmModal");
+    }
+
+    function buildMailto(o) {
+      const subject = encodeURIComponent(`VYRO Order Confirmation - ${o.id}`);
+      const body = encodeURIComponent(
+        `Hello ${o.name},\n\nYour VYRO order (${o.id}) is being processed.\n\nItems:\n${o.items}\n\nTotal: ${o.total}\nAddress: ${o.address}\n\nThank you,\nVYRO`
+      );
+      return `mailto:${encodeURIComponent(o.email)}?subject=${subject}&body=${body}`;
+    }
+
+    function renderOrders() {
+      const box = document.getElementById("ordersList");
+      if (orders.length === 0) {
+        box.innerHTML = `<p style="color:#9a9da3;">No orders yet.</p>`;
+        return;
+      }
+      box.innerHTML = orders.map(o => `
+        <div class="order-card">
+          <strong>${o.id}</strong> — <span style="color:var(--accent)">${o.total}</span><br>
+          <small>${o.name} | ${o.phone} | ${o.email}</small><br>
+          <small style="color:#9a9da3">${o.address} • ${o.date}</small><br>
+          <a class="reply-link" href="${buildMailto(o)}">
+            <i class="fa-solid fa-envelope"></i> Send to Client
+          </a>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      if (id === "adminModal") renderOrders();
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    renderProducts();
+    updateCartUI();
+    renderOrders();
+  </script>
+</body>
+</html>
